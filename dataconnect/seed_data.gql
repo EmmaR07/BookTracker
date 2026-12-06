@@ -1,0 +1,30 @@
+mutation CreateSeedData @transaction {
+  user_insertMany(data: [
+    { email: "alice@example.com", username: "alice" },
+    { email: "bob@example.com", username: "bob" },
+    { email: "charlie@example.com", username: "charlie" }
+  ])
+  author_insertMany(data: [
+    { name: "J.K. Rowling", biography: "British author", nationality: "British" },
+    { name: "George Orwell", biography: "English novelist", nationality: "English" },
+    { name: "Tolkien", biography: "Philologist and author", nationality: "British" }
+  ])
+  book_insertMany(data: [
+    { googleBooksId: "g1", title: "Harry Potter", author: { id: "550e8400-e29b-41d4-a716-446655440001" }, coverImageUrl: "img1.jpg" },
+    { googleBooksId: "g2", title: "1984", author: { id: "550e8400-e29b-41d4-a716-446655440002" }, coverImageUrl: "img2.jpg" },
+    { googleBooksId: "g3", title: "The Hobbit", author: { id: "550e8400-e29b-41d4-a716-446655440003" }, coverImageUrl: "img3.jpg" }
+  ])
+  genre_insertMany(data: [
+    { name: "Fantasy", description: "Magic and adventures" },
+    { name: "Dystopian", description: "Oppressive societal control" },
+    { name: "Fiction", description: "General creative writing" }
+  ])
+  shelfEntry_insertMany(data: [
+    { status: "Reading", dateAdded: "2023-01-01T00:00:00Z", user: { id: "550e8400-e29b-41d4-a716-446655440004" }, book: { id: "550e8400-e29b-41d4-a716-446655440007" } },
+    { status: "Finished", dateAdded: "2023-02-01T00:00:00Z", user: { id: "550e8400-e29b-41d4-a716-446655440005" }, book: { id: "550e8400-e29b-41d4-a716-446655440008" } }
+  ])
+  readingSession_insertMany(data: [
+    { startTime: "2023-01-01T10:00:00Z", endTime: "2023-01-01T11:00:00Z", pagesRead: 50, shelfEntry: { id: "550e8400-e29b-41d4-a716-446655440010" } },
+    { startTime: "2023-02-01T12:00:00Z", endTime: "2023-02-01T14:00:00Z", pagesRead: 100, shelfEntry: { id: "550e8400-e29b-41d4-a716-446655440011" } }
+  ])
+}

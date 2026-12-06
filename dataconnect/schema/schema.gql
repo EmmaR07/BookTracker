@@ -1,0 +1,50 @@
+type User @table {
+  email: String!
+  username: String!
+  profilePictureUrl: String
+  bio: String
+}
+
+type Book @table {
+  googleBooksId: String!
+  title: String!
+  author: Author!
+  coverImageUrl: String!
+  description: String
+  pageCount: Int
+  publishedDate: Date
+}
+
+type Author @table {
+  name: String!
+  biography: String
+  nationality: String
+}
+
+type Genre @table {
+  name: String!
+  description: String
+}
+
+type ShelfEntry @table {
+  status: String!
+  dateAdded: Timestamp!
+  progressPercentage: Float
+  personalRating: Int
+  personalNotes: String
+  dateFinished: Timestamp
+  user: User!
+  book: Book!
+}
+
+type ReadingSession @table {
+  startTime: Timestamp!
+  endTime: Timestamp!
+  pagesRead: Int!
+  shelfEntry: ShelfEntry!
+}
+
+type BookGenre @table(key: ["book", "genre"]) {
+  book: Book!
+  genre: Genre!
+}

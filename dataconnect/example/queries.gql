@@ -1,0 +1,149 @@
+mutation CreateUser @auth(level: USER) {
+  user_insert(data: { id_expr: "auth.uid", email: "user@example.com", username: "username" })
+}
+
+mutation UpdateUser($bio: String) @auth(level: USER) {
+  user_update(key: { id_expr: "auth.uid" }, data: { bio: $bio })
+}
+
+mutation DeleteUser @auth(level: USER) {
+  user_delete(key: { id_expr: "auth.uid" })
+}
+
+query GetUser @auth(level: USER) {
+  user(key: { id_expr: "auth.uid" }) {
+    email
+    username
+    bio
+  }
+}
+
+query ListUsers @auth(level: PUBLIC, insecureReason: "User profiles are public") {
+  users {
+    username
+    bio
+  }
+}
+
+mutation CreateBook($googleBooksId: String!, $title: String!, $authorId: UUID!, $coverImageUrl: String!) @auth(level: PUBLIC, insecureReason: "Anyone can contribute to the book catalog") {
+  book_insert(data: { googleBooksId: $googleBooksId, title: $title, authorId: $authorId, coverImageUrl: $coverImageUrl })
+}
+
+mutation UpdateBook($id: UUID!, $pageCount: Int) @auth(level: PUBLIC, insecureReason: "Metadata updates are allowed publicly") {
+  book_update(id: $id, data: { pageCount: $pageCount })
+}
+
+mutation DeleteBook($id: UUID!) @auth(level: PUBLIC, insecureReason: "Removing books allowed for curation") {
+  book_delete(id: $id)
+}
+
+query GetBook($id: UUID!) @auth(level: PUBLIC, insecureReason: "Books are public") {
+  book(id: $id) {
+    title
+    author { name }
+  }
+}
+
+query ListBooks @auth(level: PUBLIC, insecureReason: "Books are public") {
+  books {
+    title
+  }
+}
+
+mutation CreateAuthor($name: String!) @auth(level: PUBLIC, insecureReason: "Authors are public") {
+  author_insert(data: { name: $name })
+}
+
+mutation UpdateAuthor($id: UUID!, $biography: String) @auth(level: PUBLIC, insecureReason: "Authors are public") {
+  author_update(id: $id, data: { biography: $biography })
+}
+
+mutation DeleteAuthor($id: UUID!) @auth(level: PUBLIC, insecureReason: "Authors are public") {
+  author_delete(id: $id)
+}
+
+query GetAuthor($id: UUID!) @auth(level: PUBLIC, insecureReason: "Authors are public") {
+  author(id: $id) {
+    name
+  }
+}
+
+query ListAuthors @auth(level: PUBLIC, insecureReason: "Authors are public") {
+  authors {
+    name
+  }
+}
+
+mutation CreateGenre($name: String!) @auth(level: PUBLIC, insecureReason: "Genres are public") {
+  genre_insert(data: { name: $name })
+}
+
+mutation UpdateGenre($id: UUID!, $description: String) @auth(level: PUBLIC, insecureReason: "Genres are public") {
+  genre_update(id: $id, data: { description: $description })
+}
+
+mutation DeleteGenre($id: UUID!) @auth(level: PUBLIC, insecureReason: "Genres are public") {
+  genre_delete(id: $id)
+}
+
+query GetGenre($id: UUID!) @auth(level: PUBLIC, insecureReason: "Genres are public") {
+  genre(id: $id) {
+    name
+  }
+}
+
+query ListGenres @auth(level: PUBLIC, insecureReason: "Genres are public") {
+  genres {
+    name
+  }
+}
+
+mutation CreateShelfEntry($status: String!, $bookId: UUID!) @auth(level: USER) {
+  shelfEntry_insert(data: { status: $status, bookId: $bookId, userId_expr: "auth.uid", dateAdded_expr: "request.time" })
+}
+
+mutation UpdateShelfEntry($id: UUID!, $progressPercentage: Float) @auth(level: USER) {
+  shelfEntry_update(id: $id, data: { progressPercentage: $progressPercentage })
+}
+
+mutation DeleteShelfEntry($id: UUID!) @auth(level: USER) {
+  shelfEntry_delete(id: $id)
+}
+
+query GetShelfEntry($id: UUID!) @auth(level: USER) {
+  shelfEntry(id: $id) {
+    status
+    book { title }
+  }
+}
+
+query ListMyShelf @auth(level: USER) {
+  shelfEntries(where: { userId: { eq_expr: "auth.uid" } }) {
+    status
+    book { title }
+  }
+}
+
+mutation CreateReadingSession($shelfEntryId: UUID!, $pagesRead: Int!) @auth(level: USER) {
+  readingSession_insert(data: { shelfEntryId: $shelfEntryId, pagesRead: $pagesRead, startTime_expr: "request.time", endTime_expr: "request.time" })
+}
+
+mutation UpdateReadingSession($id: UUID!, $pagesRead: Int!) @auth(level: USER) {
+  readingSession_update(id: $id, data: { pagesRead: $pagesRead })
+}
+
+mutation DeleteReadingSession($id: UUID!) @auth(level: USER) {
+  readingSession_delete(id: $id)
+}
+
+query GetReadingSession($id: UUID!) @auth(level: USER) {
+  readingSession(id: $id) {
+    pagesRead
+  }
+}
+
+query ListReadingSessions @auth(level: USER) {
+  readingSessions(where: { shelfEntry: { user: { id: { eq_expr: "auth.uid" } } } }) {
+    pagesRead
+  }
+}

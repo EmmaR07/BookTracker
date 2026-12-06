@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: booktracker-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: booktracker
+      POSTGRES_USER: booktracker_user
+      POSTGRES_PASSWORD: booktracker_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - booktracker_data:/var/lib/postgresql/data
+
+volumes:
+  booktracker_data:
